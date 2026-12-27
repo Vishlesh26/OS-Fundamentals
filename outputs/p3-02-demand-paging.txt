@@ -1,0 +1,20 @@
+$ cargo run --release --bin p3-02-demand-paging
+# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+
+page size = 4096 bytes, so 512 MiB = 131072 pages
+
+start                              VmSize     0 MB   VmRSS    0 MB   page faults so far      39
+after reserving 512 MiB (mmap)     VmSize   512 MB   VmRSS    0 MB   page faults so far      45
+
+after touching 25% of the pages    VmSize   512 MB   VmRSS  128 MB   page faults so far   32821
+    -> touched 32768 pages, caused 32771 page faults, took 38.54ms
+after touching 50% of the pages    VmSize   512 MB   VmRSS  256 MB   page faults so far   65594
+    -> touched 32768 pages, caused 32768 page faults, took 71.40ms
+after touching 75% of the pages    VmSize   512 MB   VmRSS  384 MB   page faults so far   98367
+    -> touched 32768 pages, caused 32768 page faults, took 72.45ms
+after touching 100% of the pages   VmSize   512 MB   VmRSS  512 MB   page faults so far  131140
+    -> touched 32768 pages, caused 32768 page faults, took 69.54ms
+
+after touching ALL pages again     VmSize   512 MB   VmRSS  512 MB   page faults so far  131146
+    -> 6 new page faults, took 3.53ms (pages were already in RAM)
+after giving it back (munmap)      VmSize     0 MB   VmRSS    0 MB   page faults so far  131152

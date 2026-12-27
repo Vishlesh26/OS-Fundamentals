@@ -1,0 +1,20 @@
+$ cargo run --release --bin p3-01-stack-heap
+# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+
+WHAT                               ADDRESS            REGION (from /proc/self/maps)
+function main (code)               0x0074de65961c40   r-xp  p3-01-stack-heap
+string literal "hello"             0x0074de6594e714   r--p  p3-01-stack-heap
+static GLOBAL_COUNTER              0x0074de659be344   rw-p  p3-01-stack-heap
+local variable in main             0x007ffd34990944   rw-p  [stack]
+Box::new(1)                        0x0074de6593a040   rw-p  (anonymous region)
+Box::new(2)                        0x0074de6593a050   rw-p  (anonymous region)
+Vec of 100 bytes                   0x0074de6593a230   rw-p  (anonymous region)
+Vec of 1 MiB                       0x0074de658393f0   rw-p  (anonymous region)
+local variable in a new thread     0x0074de658389a4   rw-p  (anonymous region)
+
+local in recursion depth 0         0x007ffd349908d4   rw-p  [stack]
+local in recursion depth 1         0x007ffd34990884   rw-p  [stack]
+local in recursion depth 2         0x007ffd34990834   rw-p  [stack]
+local in recursion depth 3         0x007ffd349907e4   rw-p  [stack]
+
+Tip: run `cat /proc/<pid>/maps` on any running process to see its full memory layout.

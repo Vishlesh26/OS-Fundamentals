@@ -1,0 +1,52 @@
+$ cargo run --release --bin p2-03-producer-consumer
+# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+
+
+=== Part A: fast producer, slow consumer (backpressure) ===
+    consumer: queue EMPTY -> waiting
+producer: put   1   queue = [1]
+consumer: took  1   queue = []
+producer: put   2   queue = [2]
+producer: put   3   queue = [2, 3]
+producer: put   4   queue = [2, 3, 4]
+    producer: queue FULL [2, 3, 4] -> waiting
+consumer: took  2   queue = [3, 4]
+producer: put   5   queue = [3, 4, 5]
+    producer: queue FULL [3, 4, 5] -> waiting
+consumer: took  3   queue = [4, 5]
+producer: put   6   queue = [4, 5, 6]
+    producer: queue FULL [4, 5, 6] -> waiting
+consumer: took  4   queue = [5, 6]
+producer: put   7   queue = [5, 6, 7]
+    producer: queue FULL [5, 6, 7] -> waiting
+consumer: took  5   queue = [6, 7]
+producer: put   8   queue = [6, 7, 8]
+consumer: took  6   queue = [7, 8]
+consumer: took  7   queue = [8]
+consumer: took  8   queue = []
+
+=== Part B: slow producer, fast consumer ===
+    consumer: queue EMPTY -> waiting
+producer: put   1   queue = [1]
+consumer: took  1   queue = []
+    consumer: queue EMPTY -> waiting
+producer: put   2   queue = [2]
+consumer: took  2   queue = []
+    consumer: queue EMPTY -> waiting
+producer: put   3   queue = [3]
+consumer: took  3   queue = []
+    consumer: queue EMPTY -> waiting
+producer: put   4   queue = [4]
+consumer: took  4   queue = []
+    consumer: queue EMPTY -> waiting
+producer: put   5   queue = [5]
+consumer: took  5   queue = []
+    consumer: queue EMPTY -> waiting
+producer: put   6   queue = [6]
+consumer: took  6   queue = []
+    consumer: queue EMPTY -> waiting
+producer: put   7   queue = [7]
+consumer: took  7   queue = []
+    consumer: queue EMPTY -> waiting
+producer: put   8   queue = [8]
+consumer: took  8   queue = []

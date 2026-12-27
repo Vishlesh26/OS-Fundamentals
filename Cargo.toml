@@ -1,0 +1,87 @@
+# One Cargo package for all OS experiments (every phase folder shares it).
+# Build & run on Linux / WSL2 - the experiments use fork(), /proc, sched_setaffinity, mmap.
+#
+#   cargo run --release --bin p1-01-isolation
+#
+# Adding an experiment: drop a .rs file in a phase folder, then add a [[bin]]
+# entry below. Bin names must be unique across ALL folders.
+
+[package]
+name = "os_fundamentals"
+version = "0.1.0"
+edition = "2024"
+autobins = false          # bins live in topic folders, not src/bin
+
+# Empty workspace table = this package is its own workspace root.
+[workspace]
+
+[dependencies]
+libc = "0.2"
+# only used by phase5 experiment 14b (async tasks)
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "io-util"] }
+
+# Shared helpers usable from every experiment: `use os_common::*;`
+[lib]
+name = "os_common"
+path = "common/lib.rs"
+
+# ---------------- Experiments ----------------
+# Name pattern: p<phase>-<number>-<short-name>
+
+# phase1_processes_threads
+[[bin]]
+name = "p1-01-isolation"
+path = "phase1_processes_threads/01_process_isolation.rs"
+[[bin]]
+name = "p1-02-shared-thread"
+path = "phase1_processes_threads/02_shared_thread_variable.rs"
+[[bin]]
+name = "p1-03-creation-time"
+path = "phase1_processes_threads/03_creation_time.rs"
+[[bin]]
+name = "p1-04-one-vs-many-cores"
+path = "phase1_processes_threads/04_one_core_vs_many.rs"
+[[bin]]
+name = "p1-05-cpu-contention"
+path = "phase1_processes_threads/05_cpu_contention.rs"
+
+# phase2_concurrency_sync
+[[bin]]
+name = "p2-01-race-condition"
+path = "phase2_concurrency_sync/01_race_condition.rs"
+[[bin]]
+name = "p2-02-deadlock"
+path = "phase2_concurrency_sync/02_deadlock.rs"
+[[bin]]
+name = "p2-03-producer-consumer"
+path = "phase2_concurrency_sync/03_producer_consumer.rs"
+
+# phase3_memory
+[[bin]]
+name = "p3-01-stack-heap"
+path = "phase3_memory/01_stack_vs_heap.rs"
+[[bin]]
+name = "p3-02-demand-paging"
+path = "phase3_memory/02_demand_paging.rs"
+[[bin]]
+name = "p3-03-copy-on-write"
+path = "phase3_memory/03_copy_on_write.rs"
+
+# phase4_ipc
+[[bin]]
+name = "p4-01-pipe"
+path = "phase4_ipc/01_pipe.rs"
+[[bin]]
+name = "p4-02-shared-memory"
+path = "phase4_ipc/02_shared_memory.rs"
+
+# phase5_io_kernel
+[[bin]]
+name = "p5-01-threads-1000"
+path = "phase5_io_kernel/01_threads_1000_connections.rs"
+[[bin]]
+name = "p5-02-tokio-1000"
+path = "phase5_io_kernel/02_tokio_1000_connections.rs"
+[[bin]]
+name = "p5-03-file-io"
+path = "phase5_io_kernel/03_file_io.rs"

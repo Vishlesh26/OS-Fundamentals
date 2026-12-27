@@ -1,0 +1,16 @@
+$ cargo run --release --bin p4-01-pipe
+# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+
+[parent pid 1211] sending:  message 1 from parent pid 1211
+[child  pid 1212] waiting for messages...
+[child  pid 1212] at 1.88ms received: message 1 from parent pid 1211
+[parent pid 1211] sending:  message 2 from parent pid 1211
+[child  pid 1212] at 502.32ms received: message 2 from parent pid 1211
+[parent pid 1211] sending:  message 3 from parent pid 1211
+[child  pid 1212] at 1.00s received: message 3 from parent pid 1211
+[parent pid 1211] sending:  message 4 from parent pid 1211
+[child  pid 1212] at 1.51s received: message 4 from parent pid 1211
+[parent pid 1211] sending:  message 5 from parent pid 1211
+[child  pid 1212] at 2.01s received: message 5 from parent pid 1211
+[child  pid 1212] pipe closed by parent (end of file), exiting
+[parent] child finished

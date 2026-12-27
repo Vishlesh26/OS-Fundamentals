@@ -1,0 +1,2 @@
+# Shell scripts must keep Linux line endings, or bash in WSL fails on "\r"
+*.sh text eol=lf

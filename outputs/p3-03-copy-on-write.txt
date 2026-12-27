@@ -1,0 +1,12 @@
+$ cargo run --release --bin p3-03-copy-on-write
+# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+
+[parent] filled 256 MiB with 7, before fork   Shared_Dirty    0 MB   Private_Dirty  256 MB
+
+[child ] right after fork                     Shared_Dirty  256 MB   Private_Dirty    0 MB
+[child ] after writing to the first half      Shared_Dirty  128 MB   Private_Dirty  128 MB
+          first write :  32771 page faults, 102.34ms  <- pages being copied
+          second write:      0 page faults, 426.90µs  <- copies already exist
+[child ] memory[0] = 10
+
+[parent] after the child finished: memory[0] = 7 (still 7: the child changed only its own copy)

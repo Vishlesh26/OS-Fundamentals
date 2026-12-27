@@ -1,0 +1,11 @@
+$ cargo run --release --bin p1-02-shared-thread
+# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+
+[main     pid 467 tid 467] counter = 0, stored at 0x7d00fba15050
+[thread 1 pid 467 tid 468] counter at 0x7d00fba15050, value when I started = 0
+[thread 1] finished my 100000 additions
+[thread 2 pid 467 tid 469] counter at 0x7d00fba15050, value when I started = 100000
+[thread 2] finished my 100000 additions
+
+[main] final counter = 200000 (expected 200000)
+-> One address, one value, seen and changed by every thread in the process.

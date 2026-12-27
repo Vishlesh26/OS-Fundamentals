@@ -1,0 +1,17 @@
+$ cargo run --release --bin p2-02-deadlock
+# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+
+=== Part 1: opposite lock order (A->B and B->A) ===
+  thread 1 (A->B): locked A, now waiting for B...
+  thread 2 (B->A): locked B, now waiting for A...
+  -> DEADLOCK: after 2 seconds both threads are still waiting for each other.
+
+=== Part 2: same lock order for everyone (always A first, then B) ===
+  thread 1 (A->B): locked A, now waiting for B...
+  thread 1 (A->B): locked B too, transferring money
+  thread 1 (A->B): done
+  thread 2 (B->A): locked A, now waiting for B...
+  thread 2 (B->A): locked B too, transferring money
+  thread 2 (B->A): done
+  -> both threads finished: no deadlock.
+  balances: A = 100, B = 100 (each moved 10 the other way, so both are back to 100)

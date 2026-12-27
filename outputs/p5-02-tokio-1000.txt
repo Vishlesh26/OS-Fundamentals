@@ -1,0 +1,10 @@
+$ cargo run --release --bin p5-02-tokio-1000
+# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+
+max open files raised to 1048576
+TOKIO ASYNC version
+  connections answered : 1000 / 1000
+  total time           : 1.11s
+  OS threads alive     : 9
+  virtual memory       : 19 MB
+  peak physical RAM    : 2 MB

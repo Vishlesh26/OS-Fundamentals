@@ -1,0 +1,17 @@
+$ cargo run --release --bin p2-01-race-condition
+# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+
+=== Broken: lock only around each separate read and write ===
+  approved withdrawals : 10 of 10
+  money paid out       : 1000
+  balance left         : 400
+  paid out + balance   : 1400  (should be 500)
+  -> WRONG: the bank created 900 out of nothing
+
+=== Fixed: lock held for the whole check-and-update ===
+  approved withdrawals : 5 of 10
+  money paid out       : 500
+  balance left         : 0
+  paid out + balance   : 500  (should be 500)
+  -> correct
+

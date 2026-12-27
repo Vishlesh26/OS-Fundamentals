@@ -1,0 +1,28 @@
+$ cargo run --release --bin p1-04-one-vs-many-cores
+# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+
+This machine lets us use 8 cores: [0, 1, 2, 3, 4, 5, 6, 7]
+
+=== Run A: 8 threads all on core 0 ===
+  thread 3 (pinned to core 0, now on core 0) finished at  1.58s
+  thread 5 (pinned to core 0, now on core 0) finished at  1.60s
+  thread 7 (pinned to core 0, now on core 0) finished at  1.59s
+  thread 4 (pinned to core 0, now on core 0) finished at  1.58s
+  thread 0 (pinned to core 0, now on core 0) finished at  1.63s
+  thread 6 (pinned to core 0, now on core 0) finished at  1.63s
+  thread 1 (pinned to core 0, now on core 0) finished at  1.64s
+  thread 2 (pinned to core 0, now on core 0) finished at  1.64s
+  total time: 1.65s
+
+=== Run B: 8 threads spread over the cores ===
+  thread 3 (pinned to core 3, now on core 3) finished at 512.85ms
+  thread 6 (pinned to core 6, now on core 6) finished at 517.75ms
+  thread 5 (pinned to core 5, now on core 5) finished at 518.33ms
+  thread 2 (pinned to core 2, now on core 2) finished at 520.22ms
+  thread 4 (pinned to core 4, now on core 4) finished at 522.48ms
+  thread 0 (pinned to core 0, now on core 0) finished at 525.52ms
+  thread 1 (pinned to core 1, now on core 1) finished at 526.02ms
+  thread 7 (pinned to core 7, now on core 7) finished at 529.64ms
+  total time: 530.21ms
+
+Speed-up from spreading the threads: 3.1x (8 logical CPUs; check `lscpu` for physical cores)
