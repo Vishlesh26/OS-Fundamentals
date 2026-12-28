@@ -17,6 +17,7 @@ EXPERIMENTS=(
   p3-01-stack-heap p3-02-demand-paging p3-03-copy-on-write
   p4-01-pipe p4-02-shared-memory
   p5-01-threads-1000 p5-02-tokio-1000 p5-03-file-io
+  p6-05-broken-pipe
 )
 [ $# -gt 0 ] && EXPERIMENTS=("$@")
 
@@ -43,4 +44,5 @@ for bin in "${EXPERIMENTS[@]}"; do
 done
 
 echo
-echo "Saved to outputs/. Not recorded here: the strace and htop parts (run those by hand)."
+echo "Saved to outputs/. Phase 6 scenarios (zombie, orphan, oom, interrupted write): bash phase6_edge_cases/record_phase6.sh"
+echo "Not recorded: the strace and htop parts (run those by hand)."

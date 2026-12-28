@@ -1,0 +1,24 @@
+# recorded 2026-12-28 | 8 logical CPUs | kernel 6.18.58.1-microsoft-standard-WSL2
+
+$ cargo run --release --bin p6-02-orphan &
+Parent PID: 29278
+Child 1 PID: 29280
+
+# t=2s: parent alive, the child's PPID is the parent
+$ ps -o pid,ppid,stat,cmd -p 29278,29280
+    PID    PPID STAT CMD
+  29278   29092 S+   /home/vishlesh_mishra/osf-target/release/p6-02-orphan
+  29280   29278 S+   sleep 120
+
+Parent terminating
+
+# t=21s: the parent has exited, the child is still running with a NEW parent
+$ ps -o pid,ppid,stat,cmd -p 29278,29280
+    PID    PPID STAT CMD
+  29280   25613 S+   sleep 120
+
+# who adopted it?
+$ ps -o pid,cmd -p 25613
+    PID CMD
+  25613 /init
+

@@ -1,18 +1,18 @@
 $ cargo run --release --bin p5-03-file-io
-# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+# recorded 2026-12-28 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
 
 === PART A: system calls and kernel mode (1,000,000 bytes to /dev/null) ===
   method                             time  user-mode CPU  kernel-mode CPU
-  1,000,000 write() calls        113.13ms        27.54ms          85.55ms
-  BufWriter (~120 calls)         522.40µs       140.00µs         438.00µs
+  1,000,000 write() calls        106.37ms        36.44ms          69.89ms
+  BufWriter (~120 calls)         818.10µs       298.00µs         565.00µs
 
 === PART B: page cache (reading the same 256 MB file 3 times) ===
-  read 1:  488.87ms  (   524 MB/s)   page cache grew by  256 MB
-  read 2:   27.06ms  (  9459 MB/s)   page cache grew by    0 MB
-  read 3:   27.96ms  (  9156 MB/s)   page cache grew by    0 MB
+  read 1:  483.45ms  (   530 MB/s)   page cache grew by  256 MB
+  read 2:   26.26ms  (  9748 MB/s)   page cache grew by    0 MB
+  read 3:   25.20ms  ( 10161 MB/s)   page cache grew by    0 MB
 
 === PART C: unbuffered vs buffered vs synchronised writes ===
   method                     lines       total       per line   survives power loss?
-  unbuffered write()         20000      5.87ms        0.29 us   no (until flushed by kernel)
-  BufWriter                  20000    252.40µs        0.01 us   no (until flushed by kernel)
-  write + fsync each line      200    447.47ms     2237.37 us   yes
+  unbuffered write()         20000      6.51ms        0.33 us   no (until flushed by kernel)
+  BufWriter                  20000    296.50µs        0.01 us   no (until flushed by kernel)
+  write + fsync each line      200    432.34ms     2161.71 us   yes

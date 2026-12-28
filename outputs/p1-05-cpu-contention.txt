@@ -1,20 +1,20 @@
 $ cargo run --release --bin p1-05-cpu-contention
-# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+# recorded 2026-12-28 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
 
 Starting 8 busy threads, one per core.
 
-Only our process       work units/s:   3022   involuntary context switches/s:    199
-Only our process       work units/s:   3208   involuntary context switches/s:    174
-Only our process       work units/s:   3001   involuntary context switches/s:     78
+Only our process       work units/s:   2737   involuntary context switches/s:    141
+Only our process       work units/s:   3019   involuntary context switches/s:    109
+Only our process       work units/s:   3045   involuntary context switches/s:     47
 
---- started hog process (pid 1120) with 8 busy threads ---
+--- started hog process (pid 26936) with 8 busy threads ---
 
-Hog is competing       work units/s:   1691   involuntary context switches/s:    692
-Hog is competing       work units/s:   1591   involuntary context switches/s:    868
-Hog is competing       work units/s:   1521   involuntary context switches/s:    996
+Hog is competing       work units/s:   1592   involuntary context switches/s:    683
+Hog is competing       work units/s:   1490   involuntary context switches/s:    880
+Hog is competing       work units/s:   1422   involuntary context switches/s:    968
 
 --- killed hog process ---
 
-Hog gone               work units/s:   2901   involuntary context switches/s:     65
-Hog gone               work units/s:   2787   involuntary context switches/s:     55
-Hog gone               work units/s:   2725   involuntary context switches/s:    131
+Hog gone               work units/s:   2968   involuntary context switches/s:     97
+Hog gone               work units/s:   2897   involuntary context switches/s:    107
+Hog gone               work units/s:   2878   involuntary context switches/s:     60

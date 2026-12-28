@@ -1,0 +1,45 @@
+# recorded 2026-12-28 | 8 logical CPUs | kernel 6.18.58.1-microsoft-standard-WSL2
+
+## Scenario A: the parent does not call wait() for 60 seconds
+$ cargo run --release --bin p6-01-zombie &
+Parent PID: 29170
+Child PID: 29172
+Parent will wait for 60 seconds
+
+# t=3s: the child has exited, but the parent has not called wait() -> Z
+$ ps -o pid,ppid,stat,cmd -p 29170,29172
+    PID    PPID STAT CMD
+  29170   29092 S+   /home/vishlesh_mishra/osf-target/release/p6-01-zombie
+  29172   29170 Z+   [sleep] <defunct>
+
+# kill -9 on a zombie does nothing: it is already dead
+$ kill -9 29172
+
+$ ps -o pid,ppid,stat,cmd -p 29170,29172
+    PID    PPID STAT CMD
+  29170   29092 S+   /home/vishlesh_mishra/osf-target/release/p6-01-zombie
+  29172   29170 Z+   [sleep] <defunct>
+
+# t=62s: the parent called wait() and printed:
+Collecting child exit status
+Child exit status: exit status: 0
+
+$ ps -o pid,ppid,stat,cmd -p 29170,29172
+    PID    PPID STAT CMD
+  29170   29092 S+   /home/vishlesh_mishra/osf-target/release/p6-01-zombie
+
+# -> the zombie is gone (only the parent is left)
+
+## Scenario B: kill the PARENT while its child is a zombie
+$ ps -o pid,ppid,stat,cmd -p 29257,29259
+    PID    PPID STAT CMD
+  29257   29092 S+   /home/vishlesh_mishra/osf-target/release/p6-01-zombie
+  29259   29257 Z+   [sleep] <defunct>
+
+$ kill -9 29257
+
+$ ps -o pid,ppid,stat,cmd -p 29257,29259
+    PID    PPID STAT CMD
+
+# -> both gone: the orphaned zombie was adopted by an init process (PID 1, or a
+#    'subreaper' such as WSL's /init - see the orphan experiment), which reaped it at once

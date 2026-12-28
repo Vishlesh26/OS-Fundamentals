@@ -1,10 +1,10 @@
 $ cargo run --release --bin p5-01-threads-1000
-# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+# recorded 2026-12-28 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
 
 max open files raised to 1048576
 OS THREADS version
   connections answered : 1000 / 1000
   total time           : 1.22s
   OS threads alive     : 2002
-  virtual memory       : 4050 MB
-  peak physical RAM    : 8 MB
+  virtual memory       : 8069 MB
+  peak physical RAM    : 21 MB

@@ -1,0 +1,5 @@
+# Keep the Docker build context small: only source code is needed.
+target/
+outputs/
+*.docx
+.git/

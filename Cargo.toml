@@ -17,7 +17,7 @@ autobins = false          # bins live in topic folders, not src/bin
 
 [dependencies]
 libc = "0.2"
-# only used by phase5 experiment 14b (async tasks)
+# only used by phase 5 experiment 14b (async tasks)
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "io-util"] }
 
 # Shared helpers usable from every experiment: `use os_common::*;`
@@ -85,3 +85,20 @@ path = "phase5_io_kernel/02_tokio_1000_connections.rs"
 [[bin]]
 name = "p5-03-file-io"
 path = "phase5_io_kernel/03_file_io.rs"
+
+# phase6_edge_cases
+[[bin]]
+name = "p6-01-zombie"
+path = "phase6_edge_cases/zombie_process.rs"
+[[bin]]
+name = "p6-02-orphan"
+path = "phase6_edge_cases/orphan_process.rs"
+[[bin]]
+name = "p6-03-oom"
+path = "phase6_edge_cases/oom.rs"
+[[bin]]
+name = "p6-04-interrupted-write"
+path = "phase6_edge_cases/interrupted_write.rs"
+[[bin]]
+name = "p6-05-broken-pipe"
+path = "phase6_edge_cases/broken_pipe.rs"

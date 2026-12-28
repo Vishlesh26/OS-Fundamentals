@@ -1,5 +1,5 @@
 $ cargo run --release --bin p2-03-producer-consumer
-# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+# recorded 2026-12-28 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
 
 
 === Part A: fast producer, slow consumer (backpressure) ===

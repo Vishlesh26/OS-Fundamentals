@@ -1,0 +1,47 @@
+$ cargo run --release --bin p6-05-broken-pipe
+# recorded 2026-12-28 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+
+Parent PID: 29085
+
+=== PART 1: reader exits early (head -n 3) ===
+Child PID: 29086
+Parent sent: 1
+Parent sent: 2
+Parent sent: 3
+Message 1
+Message 2
+Message 3
+Write failed: Broken pipe (os error 32)
+Error kind: BrokenPipe
+OS error: Some(32)
+Child exit status: exit status: 0
+Parent is still alive
+
+=== PART 2: reader crashes before reading the last messages ===
+Parent sent: 1   (write returned Ok)
+    [reader] got: Message 1
+Parent sent: 2   (write returned Ok)
+    [reader] got: Message 2
+Parent sent: 3   (write returned Ok)
+    [reader] got: Message 3
+Parent sent: 4   (write returned Ok)
+Parent sent: 5   (write returned Ok)
+Parent sent: 6   (write returned Ok)
+Parent sent: 7   (write returned Ok)
+Parent sent: 8   (write returned Ok)
+Bytes written but never read, still in the pipe buffer: 50
+Reader crashes now (SIGKILL)...
+Reader exit status: signal: 9 (SIGKILL)
+Parent tried to send 9: Broken pipe (os error 32)
+-> Messages 4-8 were 'sent' successfully, but the reader never got them.
+
+=== PART 3: with the DEFAULT SIGPIPE action, the writer is killed ===
+[child ] SIGPIPE is back to its default; writing to a pipe with no reader...
+[parent] child was KILLED by signal 13 (SIGPIPE is 13)
+-> In parts 1-2 we only got an error, and stayed alive, because Rust ignores SIGPIPE.
+
+=== PART 4: the WRITER crashes, the reader just sees end-of-file ===
+Parent received: Message 1
+Parent received: Message 2
+Parent reached end-of-file (no error, looks like a normal finish)
+Writer exit status: signal: 9 (SIGKILL)   <- only this shows it crashed

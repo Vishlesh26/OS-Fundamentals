@@ -1,5 +1,5 @@
 $ cargo run --release --bin p2-02-deadlock
-# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+# recorded 2026-12-28 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
 
 === Part 1: opposite lock order (A->B and B->A) ===
   thread 1 (A->B): locked A, now waiting for B...

@@ -1,0 +1,30 @@
+# recorded 2026-12-28 | 8 logical CPUs | kernel 6.18.58.1-microsoft-standard-WSL2
+
+$ docker run --name oom-test --memory=200m --memory-swap=200m oom-experiment
+PID: 1
+Allocated: 10 MiB
+Allocated: 20 MiB
+Allocated: 30 MiB
+Allocated: 40 MiB
+Allocated: 50 MiB
+Allocated: 60 MiB
+Allocated: 70 MiB
+Allocated: 80 MiB
+Allocated: 90 MiB
+Allocated: 100 MiB
+Allocated: 110 MiB
+Allocated: 120 MiB
+Allocated: 130 MiB
+Allocated: 140 MiB
+Allocated: 150 MiB
+Allocated: 160 MiB
+Allocated: 170 MiB
+Allocated: 180 MiB
+Allocated: 190 MiB
+exit code: 137
+
+$ docker inspect oom-test --format 'OOMKilled={{.State.OOMKilled}} ExitCode={{.State.ExitCode}}'
+OOMKilled=true ExitCode=137
+
+# kernel log (read from inside the Docker VM):
+Memory cgroup out of memory: Killed process 31896 (oom_experiment) total-vm:207952kB, anon-rss:204032kB, file-rss:332kB, shmem-rss:0kB, UID:0 pgtables:452kB oom_score_adj:0

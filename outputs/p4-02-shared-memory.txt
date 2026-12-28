@@ -1,12 +1,12 @@
 $ cargo run --release --bin p4-02-shared-memory
-# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+# recorded 2026-12-28 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
 
-[parent pid 1221] before fork: normal_value = 0, shared.value = 0
-    normal_value at 0x7ffe75659138, shared memory at 0x72d05d9d5000
+[parent pid 27043] before fork: normal_value = 0, shared.value = 0
+    normal_value at 0x7ffcf28e3688, shared memory at 0x7a8baee89000
 
-[child  pid 1222] wrote 99 into both: normal_value = 99, shared.value = 99
-[parent pid 1221] finished adding 1000000 to the shared counter
-[child  pid 1222] finished adding 1000000 to the shared counter
+[child  pid 27044] wrote 99 into both: normal_value = 99, shared.value = 99
+[parent pid 27043] finished adding 1000000 to the shared counter
+[child  pid 27044] finished adding 1000000 to the shared counter
 
 [parent] after the child finished:
     normal_value   =         0   <- private copy, child's write not visible

@@ -1,21 +1,21 @@
 $ cargo run --release --bin p1-01-isolation
-# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+# recorded 2026-12-28 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
 
-[parent  pid 458] number = 10, scores = [1, 2, 3]
-    address of number = 0x7ffcd5535298, address of scores data = 0x705754a8d040
+[parent  pid 26271] number = 10, scores = [1, 2, 3]
+    address of number = 0x7ffc53920468, address of scores data = 0x59f8dc866d50
 
-[parent] created child 1 with pid 459
-[child 1 pid 459] sees before change: number = 10, scores = [1, 2, 3]
-[parent] created child 2 with pid 460
-[child 1 pid 459] after change:       number = 1001, scores = [1001, 2, 3]
-    address of number = 0x7ffcd5535298, address of scores data = 0x705754a8d040
+[parent] created child 1 with pid 26272
+[child 1 pid 26272] sees before change: number = 10, scores = [1, 2, 3]
+[child 1 pid 26272] after change:       number = 1001, scores = [1001, 2, 3]
+[parent] created child 2 with pid 26273
+    address of number = 0x7ffc53920468, address of scores data = 0x59f8dc866d50
 
-[child 2 pid 460] sees before change: number = 10, scores = [1, 2, 3]
-[child 2 pid 460] after change:       number = 1002, scores = [1002, 2, 3]
-    address of number = 0x7ffcd5535298, address of scores data = 0x705754a8d040
+[child 2 pid 26273] sees before change: number = 10, scores = [1, 2, 3]
+[child 2 pid 26273] after change:       number = 1002, scores = [1002, 2, 3]
+    address of number = 0x7ffc53920468, address of scores data = 0x59f8dc866d50
 
 
-[parent  pid 458] after both children finished: number = 10, scores = [1, 2, 3]
-    address of number = 0x7ffcd5535298, address of scores data = 0x705754a8d040
+[parent  pid 26271] after both children finished: number = 10, scores = [1, 2, 3]
+    address of number = 0x7ffc53920468, address of scores data = 0x59f8dc866d50
 
 -> Same addresses in all 3 processes, but each one has its own private copy.

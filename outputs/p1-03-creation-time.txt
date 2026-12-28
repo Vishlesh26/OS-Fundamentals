@@ -1,13 +1,13 @@
 $ cargo run --release --bin p1-03-creation-time
-# recorded 2026-12-27 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
+# recorded 2026-12-28 | 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz | 8 logical CPUs | WSL2 kernel 6.18.58.1-microsoft-standard-WSL2
 
 Round 1: small parent process
-  100 processes:     6.65ms  (  66.5 us each)
-  100 threads  :     5.31ms  (  53.1 us each)
-  -> a process costs about 1.3x a thread
+  100 processes:    38.27ms  ( 382.7 us each)
+  100 threads  :    12.46ms  ( 124.6 us each)
+  -> a process costs about 3.1x a thread
 
 Round 2: parent now uses 1 GiB of RAM
-  100 processes:   561.32ms  (5613.2 us each)
-  100 threads  :     8.63ms  (  86.3 us each)
-  -> a process costs about 65.1x a thread
+  100 processes:   957.86ms  (9578.6 us each)
+  100 threads  :    12.59ms  ( 125.9 us each)
+  -> a process costs about 76.1x a thread
 

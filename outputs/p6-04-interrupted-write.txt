@@ -1,0 +1,21 @@
+# recorded 2026-12-28 | 8 logical CPUs | kernel 6.18.58.1-microsoft-standard-WSL2
+
+$ cargo run --release --bin p6-04-interrupted-write &
+PID: 29316
+Written record: 1
+Written record: 2
+Written record: 3
+Written record: 4
+Written record: 5
+
+$ kill -9 29316
+
+# the process is dead (SIGKILL, no clean-up). What reached the file?
+$ cat data.txt
+Record number: 1
+Record number: 2
+Record number: 3
+Record number: 4
+Record number: 5
+
+# -> every record that write() returned for is in the file: it was in the kernel's page cache
